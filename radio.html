@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemutar Radio - Sebayu FM Tegal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 text-gray-900 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white shadow-lg p-4 sticky top-0 z-10 border-b-4 border-red-600">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <img src="./assets/logo.png" alt="Sebayu FM Logo" class="w-10 h-10 object-contain">
+                <h1 class="text-xl font-bold tracking-tight text-gray-900">SEBAYU FM</h1>
+            </div>
+            <nav>
+                <ul class="flex space-x-6">
+                    <li><a href="index.html" class="hover:text-sky-500 transition-colors duration-200 font-medium">Home</a></li>
+                    <li><a href="https://www.tegalkota.go.id/v2/" target="_blank" class="hover:text-sky-500 transition-colors duration-200 font-medium">Berita Tegal</a></li>
+                    <li><a href="https://www.instagram.com/sebayu_94fm/" target="_blank" class="hover:text-sky-500 transition-colors duration-200 font-medium">Instagram</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 py-12">
+        <div class="flex flex-col lg:flex-row gap-8 items-start justify-center">
+            
+            <!-- Left Side: Player -->
+            <div class="w-full lg:w-auto flex flex-col items-center">
+                <div class="mb-6">
+                    <a href="index.html" class="text-gray-600 hover:text-sky-500 transition-colors flex items-center space-x-2">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Kembali ke Home</span>
+                    </a>
+                </div>
+
+                <div class="max-w-md w-full bg-white rounded-3xl p-8 shadow-2xl border border-gray-200 text-center relative overflow-hidden">
+                    <!-- Live Indicator Overlays -->
+                    <div class="absolute top-4 right-4 flex flex-col space-y-2">
+                        <div id="yt-mini-status" class="hidden items-center space-x-1 bg-red-600 text-white text-[10px] px-2 py-0.5 rounded-full font-bold animate-pulse">
+                            <i class="fab fa-youtube"></i>
+                            <span>YT LIVE</span>
+                        </div>
+                        <div id="tt-mini-status" class="hidden items-center space-x-1 bg-black text-white text-[10px] px-2 py-0.5 rounded-full font-bold animate-pulse">
+                            <i class="fab fa-tiktok"></i>
+                            <span>TT LIVE</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <div class="w-full max-w-[280px] mx-auto mb-6">
+                            <img id="album-art" src="./assets/logo.png" alt="Sebayu FM Official Logo" class="w-full h-auto object-contain">
+                        </div>
+                        <h2 id="station-name" class="text-2xl font-bold mb-1 text-gray-900">Sebayu FM Tegal</h2>
+                        <p id="now-playing" class="text-gray-500">94.0 FM - Tegal Gaya</p>
+                        <p id="stream-status" class="text-xs text-sky-500 mt-2"></p>
+                    </div>
+
+                    <!-- Player Controls -->
+                    <div class="flex flex-col items-center space-y-6">
+                        <div class="flex items-center space-x-8">
+                            <button id="play-pause" class="w-20 h-20 bg-sky-500 hover:bg-sky-400 rounded-full flex items-center justify-center transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-lg shadow-sky-500/30">
+                                <i id="play-icon" class="fas fa-play text-2xl ml-1 text-white"></i>
+                            </button>
+                        </div>
+
+                        <!-- Fallback Button -->
+                        <a id="radio-garden-fallback" href="https://radio.garden/listen/sebayu-fm/1EZU4YYS" target="_blank" class="hidden px-6 py-3 bg-gradient-to-r from-sky-500 to-red-500 hover:from-sky-400 hover:to-red-400 text-white rounded-full font-bold transition-all transform hover:scale-105 items-center space-x-2">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>Buka di Radio Garden</span>
+                        </a>
+
+                        <!-- Volume Control -->
+                        <div class="w-full flex items-center space-x-4">
+                            <i class="fas fa-volume-low text-gray-400"></i>
+                            <input id="volume-slider" type="range" min="0" max="100" value="80" class="w-full h-2 bg-gray-300 rounded-lg appearance-none cursor-pointer accent-sky-500">
+                            <i class="fas fa-volume-high text-gray-400"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Live Chat -->
+            <div class="w-full lg:max-w-md">
+                <div class="bg-white rounded-3xl shadow-2xl border border-gray-200 overflow-hidden flex flex-col h-[600px]">
+                    <div class="bg-gray-50 p-4 border-b border-gray-200 flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-comments text-sky-500"></i>
+                            <h3 class="font-bold text-gray-900">Ruang Obrolan Pendengar</h3>
+                        </div>
+                        <div class="flex items-center space-x-1">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                            </span>
+                            <span class="text-[10px] text-gray-500 font-medium">LIVE</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Chat Messages Area -->
+                    <div id="chat-messages" class="flex-grow p-4 overflow-y-auto space-y-4 bg-gray-50/50">
+                        <div class="flex flex-col">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-bold text-sky-600">Admin Sebayu</span>
+                                <span class="text-[10px] text-gray-400">10:00</span>
+                            </div>
+                            <div class="bg-sky-500 text-white p-3 rounded-2xl rounded-tl-none text-sm shadow-sm">
+                                Selamat datang di Sebayu FM Tegal! Yuk kirim salam-salam di sini.
+                            </div>
+                        </div>
+                        <!-- More messages will appear here -->
+                    </div>
+
+                    <!-- Chat Input Area -->
+                    <div class="p-4 bg-white border-t border-gray-200">
+                        <div class="flex flex-col space-y-2 mb-3">
+                            <a href="https://wa.me/6281329998694?text=Halo%20Sebayu%20FM,%20saya%20mau%20kirim%20salam..." target="_blank" class="w-full py-2 bg-green-500 hover:bg-green-600 text-white rounded-full text-xs font-bold flex items-center justify-center space-x-2 transition-all shadow-md shadow-green-100">
+                                <i class="fab fa-whatsapp text-sm"></i>
+                                <span>Kirim Salam via WhatsApp (Real)</span>
+                            </a>
+                            <a href="https://radiosebayu.tegalkota.go.id/" target="_blank" class="w-full py-2 bg-sky-100 hover:bg-sky-200 text-sky-700 rounded-full text-[10px] font-bold flex items-center justify-center space-x-2 transition-all">
+                                <i class="fas fa-external-link-alt"></i>
+                                <span>Buka Chat Resmi di Website Sebayu</span>
+                            </a>
+                        </div>
+                        <form id="chat-form" class="flex items-center space-x-2">
+                            <input type="text" id="chat-input" placeholder="Ketik pesan simulasi..." class="flex-grow bg-gray-100 border-none rounded-full px-4 py-2 text-sm focus:ring-2 focus:ring-sky-500 transition-all outline-none">
+                            <button type="submit" class="bg-sky-500 hover:bg-sky-400 text-white w-10 h-10 rounded-full flex items-center justify-center shadow-lg shadow-sky-500/30 transition-all active:scale-95">
+                                <i class="fas fa-paper-plane text-sm"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white p-6 border-t-4 border-red-600">
+        <div class="container mx-auto text-center text-gray-500 text-sm">
+            <p>&copy; 2026 Sebayu FM. Dibuat oleh Deni</p>
+        </div>
+    </footer>
+
+    <!-- Audio Element -->
+    <audio id="radio-player"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sebayu FM Tegal - Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 text-gray-900 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white shadow-lg p-4 sticky top-0 z-10 border-b-4 border-red-600">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <img src="./assets/logo.png" alt="Sebayu FM Logo" class="w-10 h-10 object-contain">
+                <h1 class="text-xl font-bold tracking-tight text-gray-900">SEBAYU FM</h1>
+            </div>
+            <nav>
+                <ul class="flex space-x-6">
+                    <li><a href="index.html" class="text-sky-500 transition-colors duration-200 font-medium border-b-2 border-red-600">Home</a></li>
+                    <li><a href="https://www.tegalkota.go.id/v2/" target="_blank" class="hover:text-sky-500 transition-colors duration-200 font-medium">Berita Tegal</a></li>
+                    <li><a href="https://www.instagram.com/sebayu_94fm/" target="_blank" class="hover:text-sky-500 transition-colors duration-200 font-medium">Instagram</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="flex-grow flex flex-col items-center px-4 py-12">
+        <!-- Hero Content Wrapper -->
+        <div class="max-w-4xl mx-auto text-center mb-16">
+            <div class="inline-block px-4 py-1 bg-sky-100 text-sky-600 rounded-full text-sm font-semibold mb-6 border border-sky-300">
+                Streaming Radio Digital di Kota Tegal
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight text-gray-900">
+                Dengarkan Musik & Berita <br>
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-sky-500 to-red-500">Kapanpun, Dimanapun.</span>
+            </h1>
+            <p class="text-xl text-gray-600 mb-10 max-w-2xl mx-auto leading-relaxed font-medium">
+                Rasakan sensasi audio jernih tanpa batas. <br class="hidden md:block">
+                Streaming <span class="text-sky-600 font-bold">Sebayu FM Tegal</span> langsung dari genggaman Anda.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="radio.html" class="px-8 py-4 bg-sky-500 hover:bg-sky-400 text-white rounded-full font-bold text-lg transition-all transform hover:scale-105 shadow-xl shadow-sky-500/30 flex items-center space-x-3">
+                    <i class="fas fa-play-circle text-2xl"></i>
+                    <span>Dengarkan Sekarang</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Live Stream Monitoring -->
+        <div class="mb-24 w-full max-w-3xl mx-auto">
+            <h2 class="text-2xl font-bold mb-6 text-gray-900 flex items-center justify-center space-x-2">
+                <span class="relative flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+                </span>
+                <span>Live Stream Monitor</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- YouTube Live -->
+                <div id="yt-live-card" class="bg-white p-5 rounded-2xl border border-gray-200 shadow-md transition-all">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center space-x-2">
+                            <i class="fab fa-youtube text-red-600 text-2xl"></i>
+                            <span class="font-bold">YouTube Live</span>
+                        </div>
+                        <span id="yt-status" class="px-2 py-1 rounded text-xs font-bold bg-gray-100 text-gray-500">OFFLINE</span>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-4 text-left">Jadwal: 08:00 - 10:00 WIB (Pagi)</p>
+                    <a href="https://www.youtube.com/@sebayu_94fm/live" target="_blank" class="w-full py-2 bg-gray-100 hover:bg-red-50 text-red-600 rounded-lg text-sm font-bold transition-colors flex items-center justify-center space-x-2">
+                        <i class="fas fa-external-link-alt"></i>
+                        <span>Cek YouTube Live</span>
+                    </a>
+                </div>
+                <!-- TikTok Live -->
+                <div id="tt-live-card" class="bg-white p-5 rounded-2xl border border-gray-200 shadow-md transition-all">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center space-x-2">
+                            <i class="fab fa-tiktok text-black text-2xl"></i>
+                            <span class="font-bold">TikTok Live</span>
+                        </div>
+                        <span id="tt-status" class="px-2 py-1 rounded text-xs font-bold bg-gray-100 text-gray-500">OFFLINE</span>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-4 text-left">Jadwal: 12:00 - 14:00 WIB (Siang)</p>
+                    <a href="https://www.tiktok.com/@sebayu_94fm/live" target="_blank" class="w-full py-2 bg-gray-100 hover:bg-gray-200 text-black rounded-lg text-sm font-bold transition-colors flex items-center justify-center space-x-2">
+                        <i class="fas fa-external-link-alt"></i>
+                        <span>Cek TikTok Live</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section - Reimagined -->
+            <div class="mt-24 space-y-12">
+                <div class="text-center">
+                    <h2 class="text-3xl font-black text-gray-900 uppercase tracking-widest">Kenapa Harus Sebayu FM?</h2>
+                    <div class="h-1.5 w-24 bg-gradient-to-r from-sky-500 to-red-500 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="group bg-white p-8 rounded-[2.5rem] shadow-xl shadow-gray-200/50 border border-gray-100 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-sky-200/40">
+                        <div class="w-16 h-16 bg-sky-50 text-sky-500 rounded-3xl flex items-center justify-center mb-6 transition-transform duration-500 group-hover:rotate-[10deg]">
+                            <i class="fas fa-broadcast-tower text-3xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-extrabold mb-3 text-gray-900">Audio Premium</h3>
+                        <p class="text-gray-500 leading-relaxed">Nikmati kualitas streaming <b>Crystal Clear</b> tanpa gangguan, jernih seperti di studio asli.</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="group bg-white p-8 rounded-[2.5rem] shadow-xl shadow-gray-200/50 border border-gray-100 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-red-200/40">
+                        <div class="w-16 h-16 bg-red-50 text-red-500 rounded-3xl flex items-center justify-center mb-6 transition-transform duration-500 group-hover:rotate-[10deg]">
+                            <i class="fas fa-heart text-3xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-extrabold mb-3 text-gray-900">Tegal Gaya</h3>
+                        <p class="text-gray-500 leading-relaxed">Membawa semangat lokal Tegal ke seluruh dunia melalui musik dan informasi terkini.</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="group bg-white p-8 rounded-[2.5rem] shadow-xl shadow-gray-200/50 border border-gray-100 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-gray-300/40">
+                        <div class="w-16 h-16 bg-gray-50 text-gray-600 rounded-3xl flex items-center justify-center mb-6 transition-transform duration-500 group-hover:rotate-[10deg]">
+                            <i class="fas fa-rocket text-3xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-extrabold mb-3 text-gray-900">Fast Access</h3>
+                        <p class="text-gray-500 leading-relaxed">Akses instan dari HP atau Laptop tanpa perlu install aplikasi tambahan. Sekali klik, langsung bunyi!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JADWAL SIARAN Section -->
+            <section class="mt-32 w-full max-w-6xl mx-auto px-4 text-center pb-20">
+                <div class="mb-16">
+                    <h2 class="text-4xl font-black text-gray-900 uppercase tracking-[0.2em]">JADWAL SIARAN</h2>
+                    <div class="h-1 w-24 bg-sky-500 mx-auto mt-4"></div>
+                </div>
+
+                <!-- Tabs for Days -->
+                <div class="flex flex-wrap justify-center gap-2 md:gap-4 mb-16">
+                    <button onclick="showSchedule('senin')" class="day-tab active px-6 py-2 bg-sky-600 text-white rounded font-bold transition-all">SENIN</button>
+                    <button onclick="showSchedule('selasa')" class="day-tab px-6 py-2 bg-white text-sky-600 border border-sky-600 rounded font-bold hover:bg-sky-50 transition-all">SELASA</button>
+                    <button onclick="showSchedule('rabu')" class="day-tab px-6 py-2 bg-white text-sky-600 border border-sky-600 rounded font-bold hover:bg-sky-50 transition-all">RABU</button>
+                    <button onclick="showSchedule('kamis')" class="day-tab px-6 py-2 bg-white text-sky-600 border border-sky-600 rounded font-bold hover:bg-sky-50 transition-all">KAMIS</button>
+                    <button onclick="showSchedule('jumat')" class="day-tab px-6 py-2 bg-white text-sky-600 border border-sky-600 rounded font-bold hover:bg-sky-50 transition-all">JUM'AT</button>
+                    <button onclick="showSchedule('sabtu')" class="day-tab px-6 py-2 bg-white text-sky-600 border border-sky-600 rounded font-bold hover:bg-sky-50 transition-all">SABTU</button>
+                    <button onclick="showSchedule('minggu')" class="day-tab px-6 py-2 bg-white text-sky-600 border border-sky-600 rounded font-bold hover:bg-sky-50 transition-all">MINGGU</button>
+                </div>
+
+                <!-- Schedule Display Area -->
+                <div id="schedule-content" class="max-w-4xl mx-auto">
+                    <div class="flex items-center justify-center space-x-4 mb-12">
+                        <div class="h-[1px] bg-gray-300 flex-grow max-w-[100px]"></div>
+                        <h3 id="current-day-title" class="text-3xl font-bold text-gray-900">Siaran Hari Senin</h3>
+                        <div class="h-[1px] bg-gray-300 flex-grow max-w-[100px]"></div>
+                    </div>
+
+                    <div id="schedule-list" class="space-y-6">
+                        <!-- Monday (Senin) Schedule -->
+                        <div class="schedule-item grid grid-cols-3 gap-4 items-center py-2 text-lg">
+                            <div class="font-bold text-gray-900 text-right pr-4">06.00 - 09.00</div>
+                            <div class="font-bold text-gray-900 text-center">Hello Dangdut</div>
+                            <div class="font-bold text-gray-900 text-left pl-4">Niki</div>
+                        </div>
+                        <div class="schedule-item grid grid-cols-3 gap-4 items-center py-2 text-lg">
+                            <div class="font-bold text-gray-900 text-right pr-4">09.00 - 12.00</div>
+                            <div class="font-bold text-gray-900 text-center">Nostalgi</div>
+                            <div class="font-bold text-gray-900 text-left pl-4">Ifal</div>
+                        </div>
+                        <div class="schedule-item grid grid-cols-3 gap-4 items-center py-2 text-lg">
+                            <div class="font-bold text-gray-900 text-right pr-4">12.00 - 15.00</div>
+                            <div class="font-bold text-gray-900 text-center">Goyang Pesisir</div>
+                            <div class="font-bold text-gray-900 text-left pl-4">Lastri</div>
+                        </div>
+                        <div class="schedule-item grid grid-cols-3 gap-4 items-center py-2 text-lg">
+                            <div class="font-bold text-gray-900 text-right pr-4">15.00 - 18.00</div>
+                            <div class="font-bold text-gray-900 text-center">Gaya Remaja</div>
+                            <div class="font-bold text-gray-900 text-left pl-4">Nisa</div>
+                        </div>
+                        <div class="schedule-item grid grid-cols-3 gap-4 items-center py-2 text-lg">
+                            <div class="font-bold text-gray-900 text-right pr-4">18.00 - 21.00</div>
+                            <div class="font-bold text-gray-900 text-center">Indo Top Fourty</div>
+                            <div class="font-bold text-gray-900 text-left pl-4">Lia</div>
+                        </div>
+                        <div class="schedule-item grid grid-cols-3 gap-4 items-center py-2 text-lg">
+                            <div class="font-bold text-gray-900 text-right pr-4">21.00 - 23.00</div>
+                            <div class="font-bold text-gray-900 text-center">Slowrock</div>
+                            <div class="font-bold text-gray-900 text-left pl-4">Vandha</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PENYIAR Section -->
+            <section class="mt-32 w-full max-w-6xl mx-auto px-4 text-center">
+                <div class="mb-12">
+                    <h2 class="text-4xl font-black text-gray-900 uppercase tracking-[0.2em]">PENYIAR</h2>
+                    <div class="h-1 w-24 bg-sky-500 mx-auto mt-4"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                    <!-- Penyiar 1 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-xl border border-gray-100 group">
+                        <div class="relative h-[400px]">
+                            <div class="absolute inset-0 bg-gradient-to-b from-sky-400/20 to-sky-900/80"></div>
+                            <img src="./assets/Chilya-Machrusoh.jpg" alt="Chilya Machrusoh" class="w-full h-full object-cover">
+                            <div class="absolute bottom-6 left-0 right-0 px-4 text-center">
+                                <h3 class="text-xl font-black text-white uppercase tracking-wider drop-shadow-lg leading-tight">CHILYA MACHRUSOH</h3>
+                                <p class="text-white font-bold text-xs drop-shadow-md opacity-90">PELIPUTAN</p>
+                            </div>
+                        </div>
+                        <div class="p-4 flex justify-center">
+                            <a href="#" class="text-red-500 hover:scale-110 transition-transform">
+                                <i class="fab fa-instagram text-2xl"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Penyiar 2 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-xl border border-gray-100 group">
+                        <div class="relative h-[400px]">
+                            <div class="absolute inset-0 bg-gradient-to-b from-sky-400/20 to-sky-900/80"></div>
+                            <img src="./assets/Galih-Setiawan.jpg" alt="Galih Setiawan" class="w-full h-full object-cover">
+                            <div class="absolute bottom-6 left-0 right-0 px-4 text-center">
+                                <h3 class="text-xl font-black text-white uppercase tracking-wider drop-shadow-lg leading-tight">GALIH SETIAWAN</h3>
+                                <p class="text-white font-bold text-xs drop-shadow-md opacity-90">PRODUKSI</p>
+                            </div>
+                        </div>
+                        <div class="p-4 flex justify-center">
+                            <a href="#" class="text-red-500 hover:scale-110 transition-transform">
+                                <i class="fab fa-instagram text-2xl"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Penyiar 3 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-xl border border-gray-100 group">
+                        <div class="relative h-[400px]">
+                            <div class="absolute inset-0 bg-gradient-to-b from-sky-400/20 to-sky-900/80"></div>
+                            <img src="./assets/Nunik-Anggarani.jpg" alt="Nunik Anggarani" class="w-full h-full object-cover">
+                            <div class="absolute bottom-6 left-0 right-0 px-4 text-center">
+                                <h3 class="text-xl font-black text-white uppercase tracking-wider drop-shadow-lg leading-tight">NUNIK ANGGARANI</h3>
+                                <p class="text-white font-bold text-xs drop-shadow-md opacity-90">PELIPUTAN</p>
+                            </div>
+                        </div>
+                        <div class="p-4 flex justify-center">
+                            <a href="#" class="text-red-500 hover:scale-110 transition-transform">
+                                <i class="fab fa-instagram text-2xl"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Penyiar 4 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-xl border border-gray-100 group">
+                        <div class="relative h-[400px]">
+                            <div class="absolute inset-0 bg-gradient-to-b from-sky-400/20 to-sky-900/80"></div>
+                            <img src="./assets/Uut.jpg" alt="Uut Fitriyani" class="w-full h-full object-cover">
+                            <div class="absolute bottom-6 left-0 right-0 px-4 text-center">
+                                <h3 class="text-xl font-black text-white uppercase tracking-wider drop-shadow-lg leading-tight">UUT FITRIYANI</h3>
+                                <p class="text-white font-bold text-xs drop-shadow-md opacity-90">ACCOUNT EXECUTIVE</p>
+                            </div>
+                        </div>
+                        <div class="p-4 flex justify-center">
+                            <a href="#" class="text-red-500 hover:scale-110 transition-transform">
+                                <i class="fab fa-instagram text-2xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#" class="inline-flex items-center space-x-2 px-8 py-3 bg-sky-600 hover:bg-sky-500 text-white rounded-lg font-bold transition-all transform hover:scale-105">
+                    <i class="fas fa-arrow-circle-right"></i>
+                    <span>Selengkapnya</span>
+                </a>
+            </section>
+        </main>
+
+    <!-- Footer -->
+    <footer class="bg-white p-6 border-t-4 border-red-600 mt-12">
+        <div class="container mx-auto text-center text-gray-500 text-sm">
+            <p>&copy; 2026 Sebayu FM. Dibuat oleh Deni</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
